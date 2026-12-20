@@ -1,0 +1,19 @@
+{
+  "name": "Mi Grupo · Guías y Scouts de Chile",
+  "short_name": "Mi Grupo",
+  "description": "Puerta de entrada digital para niñas, niños, jóvenes, familias, guiadoras, dirigentes y responsables de la Asociación de Guías y Scouts de Chile.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6FB",
+  "theme_color": "#001558",
+  "lang": "es-CL",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-agsch.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
