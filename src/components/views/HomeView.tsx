@@ -90,12 +90,12 @@ export function HomeView() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-5 sm:space-y-6">
       {/* Greeting Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-[28px] font-black tracking-[-0.03em] text-[#001558] sm:text-[34px]">
+            <h1 className="text-[24px] font-black tracking-[-0.03em] text-[#001558] sm:text-[34px]">
               ¡Hola, {user ? userDisplayName : roleMeta.personaShort}!
             </h1>
             <span
@@ -105,7 +105,7 @@ export function HomeView() {
               {branchTheme.sampleUnit} · {branchTheme.motto}
             </span>
           </div>
-          <p className="mt-1 text-sm font-semibold text-[#536382]">
+          <p className="mt-1 text-xs font-semibold text-[#536382] sm:text-sm">
             Grupo Arrayán · {roleMeta.roleBadge} · Distrito Cordillera
           </p>
         </div>
@@ -131,16 +131,16 @@ export function HomeView() {
           <button
             type="button"
             onClick={() => setOpenModal('credential')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#EDF2FB] px-4 py-3 text-sm font-extrabold text-[#001558] transition hover:bg-[#DFE8F9]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#EDF2FB] px-3.5 py-2.5 text-xs font-extrabold text-[#001558] transition hover:bg-[#DFE8F9] sm:px-4 sm:py-3 sm:text-sm"
           >
-            <IdCard className="h-[19px] w-[19px]" />
+            <IdCard className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]" />
             <span>Credencial</span>
           </button>
         </div>
       </div>
 
       {/* Mobile Branch Switcher Pill Strip */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 md:hidden">
+      <div className="flex flex-wrap gap-1.5 md:hidden">
         {(Object.keys(BRANCH_THEMES) as BranchKey[]).map((key) => {
           const b = BRANCH_THEMES[key]
           const active = key === branch
@@ -149,8 +149,8 @@ export function HomeView() {
               key={key}
               type="button"
               onClick={() => setBranch(key)}
-              className={`shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${
-                active ? 'ring-2 ring-[#001558]' : 'opacity-80'
+              className={`rounded-xl px-2.5 py-1 text-xs font-extrabold transition ${
+                active ? 'ring-2 ring-[#001558]' : 'opacity-85'
               }`}
               style={{ backgroundColor: b.soft, color: b.ink }}
             >
@@ -162,14 +162,14 @@ export function HomeView() {
 
       {/* Camp Mode Banner when Active */}
       {campMode ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#001558] px-5 py-3.5 text-white">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEB135] text-[#001558]">
+        <div className="flex flex-col items-stretch gap-3 rounded-2xl bg-[#001558] px-4 py-3.5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-5">
+          <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FEB135] text-[#001558]">
               <WifiOff className="h-5 w-5" />
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="text-sm font-black">Modo Campamento activo</p>
-              <p className="text-xs font-semibold text-white/80">
+              <p className="text-xs font-semibold leading-relaxed text-white/80">
                 Programa, asistencia, emergencia autorizada, mapas, técnicas y cancionero disponibles sin señal.
               </p>
             </div>
@@ -177,7 +177,7 @@ export function HomeView() {
           <button
             type="button"
             onClick={() => setActiveTab('explorar')}
-            className="rounded-xl bg-white/15 px-3.5 py-2 text-xs font-extrabold text-white transition hover:bg-white/25"
+            className="w-full shrink-0 rounded-xl bg-white/15 px-3.5 py-2.5 text-center text-xs font-extrabold text-white transition hover:bg-white/25 sm:w-auto sm:py-2"
           >
             Abrir paquete offline →
           </button>
@@ -185,26 +185,26 @@ export function HomeView() {
       ) : null}
 
       {/* Main 2-Column Responsive Layout (matching Mi_Grupo_AGSCh.html 1.72fr : 1fr) */}
-      <div className="grid gap-6 lg:grid-cols-[1.68fr_1fr]">
+      <div className="grid gap-5 sm:gap-6 lg:grid-cols-[1.68fr_1fr]">
         {/* Left Column: Hero + Agenda */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-5 sm:space-y-6">
           {featured ? (
-            <section className="agsch-hero p-6 sm:p-8">
+            <section className="agsch-hero p-5 sm:p-8">
               <ChileanCampScene className="pointer-events-none absolute right-[-44px] bottom-0 -z-20 h-[86%] sm:right-0 sm:h-full" />
-              <div className="relative z-10 max-w-[380px]">
-                <span className="text-[12px] font-black tracking-[0.14em] text-[#FFBF55]">
+              <div className="relative z-10 w-full max-w-[380px]">
+                <span className="text-[11px] font-black tracking-[0.14em] text-[#FFBF55] sm:text-[12px]">
                   PRÓXIMA ACTIVIDAD · {SCOPE_LABELS[featured.scope].toUpperCase()}
                 </span>
-                <h2 className="mt-2.5 text-[28px] font-black leading-[1.1] tracking-[-0.02em] sm:text-[34px]">
+                <h2 className="mt-2.5 text-[24px] font-black leading-[1.1] tracking-[-0.02em] sm:text-[34px]">
                   {featured.title}
                 </h2>
-                <div className="mt-3.5 space-y-1.5 text-[15px] font-semibold text-white/95">
+                <div className="mt-3.5 space-y-1.5 text-sm font-semibold text-white/95 sm:text-[15px]">
                   <div className="flex items-center gap-2">
-                    <CalendarDays className="h-[18px] w-[18px] text-[#FFBF55]" />
+                    <CalendarDays className="h-[18px] w-[18px] shrink-0 text-[#FFBF55]" />
                     <span>9 al 11 de enero de 2027</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="h-[18px] w-[18px] text-[#FFBF55]" />
+                    <MapPin className="h-[18px] w-[18px] shrink-0 text-[#FFBF55]" />
                     <span>{featured.location}</span>
                   </div>
                 </div>
@@ -222,25 +222,25 @@ export function HomeView() {
                 <button
                   type="button"
                   onClick={() => openActivity(featured.id)}
-                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FEB135] px-5 py-3.5 text-[15px] font-black text-[#001558] transition hover:brightness-95"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FEB135] px-4 py-3 text-sm font-black text-[#001558] transition hover:brightness-95 sm:mt-6 sm:w-fit sm:px-5 sm:py-3.5 sm:text-[15px]"
                 >
                   <span>{heroCta}</span>
-                  <ArrowRight className="h-[18px] w-[18px]" />
+                  <ArrowRight className="h-[18px] w-[18px] shrink-0" />
                 </button>
               </div>
             </section>
           ) : null}
 
           {/* Upcoming Agenda */}
-          <article className="agsch-card p-6">
+          <article className="agsch-card p-4 sm:p-6">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <h2 className="text-[21px] font-black tracking-[-0.02em] text-[#001558]">
+              <h2 className="text-[19px] font-black tracking-[-0.02em] text-[#001558] sm:text-[21px]">
                 En tu agenda
               </h2>
               <button
                 type="button"
                 onClick={() => setActiveTab('agenda')}
-                className="text-sm font-extrabold text-[#254BAF] hover:underline"
+                className="shrink-0 text-sm font-extrabold text-[#254BAF] hover:underline"
               >
                 Ver todo →
               </button>
@@ -279,7 +279,7 @@ export function HomeView() {
             <button
               type="button"
               onClick={() => setActiveTab('camino')}
-              className="agsch-card flex items-center gap-3.5 p-5 text-left transition hover:border-[#001558]/30"
+              className="agsch-card flex w-full min-w-0 items-center gap-3.5 p-4 text-left transition hover:border-[#001558]/30 sm:p-5"
             >
               <span
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
@@ -299,7 +299,7 @@ export function HomeView() {
             <button
               type="button"
               onClick={() => setActiveTab('explorar')}
-              className="agsch-card flex items-center gap-3.5 p-5 text-left transition hover:border-[#001558]/30"
+              className="agsch-card flex w-full min-w-0 items-center gap-3.5 p-4 text-left transition hover:border-[#001558]/30 sm:p-5"
             >
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFF0CD] text-[#001558]">
                 <Globe2 className="h-6 w-6" />
@@ -316,9 +316,9 @@ export function HomeView() {
         </div>
 
         {/* Right Column: Quick Shortcuts + Official Notices */}
-        <div className="space-y-6">
-          <article className="agsch-card p-6">
-            <h2 className="mb-2 text-[21px] font-black tracking-[-0.02em] text-[#001558]">
+        <div className="min-w-0 space-y-5 sm:space-y-6">
+          <article className="agsch-card p-4 sm:p-6">
+            <h2 className="mb-2 text-[19px] font-black tracking-[-0.02em] text-[#001558] sm:text-[21px]">
               Accesos rápidos
             </h2>
             <div>
@@ -414,9 +414,9 @@ export function HomeView() {
             </div>
           </article>
 
-          <article className="agsch-card p-6">
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="text-[21px] font-black tracking-[-0.02em] text-[#001558]">
+          <article className="agsch-card p-4 sm:p-6">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h2 className="text-[19px] font-black tracking-[-0.02em] text-[#001558] sm:text-[21px]">
                 Avisos oficiales
               </h2>
               <button
@@ -425,7 +425,7 @@ export function HomeView() {
                   markNoticesSeen()
                   setOpenModal('notices')
                 }}
-                className="text-sm font-extrabold text-[#254BAF] hover:underline"
+                className="shrink-0 text-sm font-extrabold text-[#254BAF] hover:underline"
               >
                 Todos →
               </button>

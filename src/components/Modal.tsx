@@ -44,21 +44,21 @@ export function Modal({
       onClick={onClose}
     >
       <div
-        className={`w-full ${maxWidthClass} max-h-[90dvh] overflow-y-auto rounded-t-[24px] border border-[#E2E7F1] bg-white p-6 text-[#001558] shadow-2xl sm:rounded-[24px]`}
+        className={`pb-safe w-full ${maxWidthClass} max-h-[90dvh] overflow-y-auto rounded-t-[24px] border border-[#E2E7F1] bg-white p-4 text-[#001558] shadow-2xl sm:rounded-[24px] sm:p-6`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <div>
-            <h2 id="modal-title" className="text-[22px] font-black tracking-[-0.02em] text-[#001558]">
+        <div className="mb-4 flex items-start justify-between gap-3 sm:gap-4">
+          <div className="min-w-0">
+            <h2 id="modal-title" className="text-[20px] font-black tracking-[-0.02em] text-[#001558] sm:text-[22px]">
               {title}
             </h2>
-            {subtitle ? <p className="mt-0.5 text-sm font-semibold text-[#536382]">{subtitle}</p> : null}
+            {subtitle ? <p className="mt-0.5 text-xs font-semibold text-[#536382] sm:text-sm">{subtitle}</p> : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar ventana"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF2FB] text-[#001558] transition hover:bg-[#DCE6FA]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EDF2FB] text-[#001558] transition hover:bg-[#DCE6FA] sm:h-10 sm:w-10"
           >
             <X className="h-5 w-5" />
           </button>

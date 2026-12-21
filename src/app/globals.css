@@ -29,6 +29,8 @@ body {
   background-color: var(--agsch-bg);
   color: var(--agsch-blue);
   font-family: var(--font-nunito-sans), "Nunito Sans", Arial, sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .agsch-card {
@@ -36,6 +38,8 @@ body {
   border: 1px solid var(--agsch-border);
   border-radius: 22px;
   box-shadow: 0 1px 2px rgba(0, 21, 88, 0.03), 0 8px 24px -18px rgba(0, 21, 88, 0.14);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .agsch-hero {
@@ -45,6 +49,8 @@ body {
   color: #ffffff;
   border-radius: 24px;
   isolation: isolate;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .agsch-hero::after {
@@ -72,12 +78,20 @@ body {
 .agsch-row {
   display: flex;
   width: 100%;
+  min-width: 0;
   align-items: center;
   gap: 14px;
   padding: 15px 6px;
   text-align: left;
   border-radius: 14px;
   transition: background-color 150ms ease, transform 150ms ease;
+}
+
+@media (max-width: 640px) {
+  .agsch-row {
+    gap: 10px;
+    padding: 13px 4px;
+  }
 }
 
 .agsch-row:hover {

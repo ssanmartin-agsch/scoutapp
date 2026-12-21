@@ -147,13 +147,13 @@ export function CaminoView() {
   // ==================== 1. JOVEN ====================
   if (role === 'joven') {
     return (
-      <div className="mx-auto max-w-[940px] space-y-6">
+      <div className="mx-auto w-full min-w-0 max-w-[940px] space-y-5 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-[28px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
+          <div className="min-w-0">
+            <h1 className="text-[24px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
               Mi camino · {branchTheme.label}
             </h1>
-            <p className="text-sm font-semibold text-[#536382]">
+            <p className="text-xs font-semibold text-[#536382] sm:text-sm">
               Progresión personal, bitácora privada y tu Pasaporte de Aventuras en la AGSCh
             </p>
           </div>
@@ -166,7 +166,7 @@ export function CaminoView() {
         </div>
 
         {/* Sub-navigation pills */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
           {(
             [
               ['progresion', 'Progresión y desafíos', Sparkles],
@@ -178,13 +178,13 @@ export function CaminoView() {
               key={id}
               type="button"
               onClick={() => setYouthSection(id)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-extrabold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm ${
                 youthSection === id
                   ? 'bg-[#001558] text-white'
                   : 'border border-[#E2E7F1] bg-white text-[#001558] hover:bg-[#EAF0FF]'
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-4 w-4 shrink-0" />
               <span>{label}</span>
             </button>
           ))}
@@ -193,19 +193,19 @@ export function CaminoView() {
         {/* SUBTAB A: PROGRESIÓN */}
         {youthSection === 'progresion' ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-black text-[#001558]">Desafíos, especialidades e insignias</h2>
               <button
                 type="button"
                 onClick={() => setShowNewChallenge((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEB135] px-3.5 py-2 text-xs font-black text-[#001558]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#FEB135] px-3.5 py-2 text-xs font-black text-[#001558]"
               >
                 <Plus className="h-4 w-4" /> Nuevo desafío
               </button>
             </div>
 
             {showNewChallenge ? (
-              <form onSubmit={handleAddChallenge} className="agsch-card space-y-3 p-5">
+              <form onSubmit={handleAddChallenge} className="agsch-card space-y-3 p-4 sm:p-5">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <input
                     type="text"
@@ -247,9 +247,9 @@ export function CaminoView() {
 
             <div className="grid gap-4 md:grid-cols-2">
               {progression.map((item) => (
-                <article key={item.id} className="agsch-card flex flex-col justify-between p-5">
+                <article key={item.id} className="agsch-card flex min-w-0 flex-col justify-between p-4 sm:p-5">
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         className="rounded-lg px-2.5 py-0.5 text-[11px] font-black uppercase"
                         style={{ backgroundColor: branchTheme.soft, color: branchTheme.ink }}
@@ -282,7 +282,7 @@ export function CaminoView() {
                         }}
                       />
                     </div>
-                    <div className="mt-3 flex items-center justify-between">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] font-bold text-[#536382]">
                         Conversa tu avance en el próximo consejo
                       </span>
@@ -290,12 +290,12 @@ export function CaminoView() {
                         <button
                           type="button"
                           onClick={() => advanceProgression(item.id, item.progress_pct + 20)}
-                          className="rounded-lg bg-[#EDF2FB] px-3 py-1.5 text-xs font-extrabold text-[#001558] transition hover:bg-[#DCE6FA]"
+                          className="shrink-0 rounded-lg bg-[#EDF2FB] px-3 py-1.5 text-xs font-extrabold text-[#001558] transition hover:bg-[#DCE6FA]"
                         >
                           +20% avance
                         </button>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-black text-[#126356]">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-black text-[#126356]">
                           <Award className="h-4 w-4" /> Completado
                         </span>
                       )}
@@ -309,8 +309,8 @@ export function CaminoView() {
 
         {/* SUBTAB B: BITÁCORA PRIVADA */}
         {youthSection === 'bitacora' ? (
-          <div className="grid gap-6 lg:grid-cols-[1fr_1.15fr]">
-            <form onSubmit={handleAddJournal} className="agsch-card space-y-3 p-6">
+          <div className="grid gap-5 sm:gap-6 lg:grid-cols-[1fr_1.15fr]">
+            <form onSubmit={handleAddJournal} className="agsch-card min-w-0 space-y-3 p-4 sm:p-6">
               <h2 className="text-lg font-black text-[#001558]">Registrar reflexión personal</h2>
               <p className="text-xs font-semibold text-[#536382]">
                 ¿Qué hiciste, qué aprendiste y qué probarías de otra manera? Tu bitácora es privada por defecto.
@@ -336,7 +336,7 @@ export function CaminoView() {
                   type="checkbox"
                   checked={shareJournal}
                   onChange={(e) => setShareJournal(e.target.checked)}
-                  className="h-4 w-4 accent-[#001558]"
+                  className="h-4 w-4 shrink-0 accent-[#001558]"
                 />
                 Compartir esta reflexión con mi guiadora / dirigente
               </label>
@@ -348,13 +348,13 @@ export function CaminoView() {
               </button>
             </form>
 
-            <div className="space-y-3">
+            <div className="min-w-0 space-y-3">
               {journal.map((entry) => (
-                <article key={entry.id} className="agsch-card p-5">
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                <article key={entry.id} className="agsch-card p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                     <span className="text-[#536382]">{formatChileDate(entry.created_at).full}</span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 font-extrabold ${
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-0.5 font-extrabold ${
                         entry.shared_with_leader
                           ? 'bg-[#D9F5EB] text-[#126356]'
                           : 'bg-[#EEF2FB] text-[#001558]'
@@ -376,36 +376,36 @@ export function CaminoView() {
         {youthSection === 'pasaporte' ? (
           <div className="space-y-5">
             {/* Hero Stats Card */}
-            <div className="rounded-[24px] bg-[#001558] p-6 text-white border-b-[8px] border-[#FEB135]">
+            <div className="rounded-[24px] border-b-[8px] border-[#FEB135] bg-[#001558] p-4 text-white sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="text-[11px] font-black tracking-[0.16em] text-[#FFBF55]">
+                <div className="min-w-0">
+                  <span className="text-[11px] font-black tracking-[0.14em] text-[#FFBF55] sm:tracking-[0.16em]">
                     PASAPORTE DE AVENTURAS · HISTORIA ASOCIATIVA
                   </span>
-                  <h2 className="mt-1 text-2xl font-black">Mi trayectoria en Guías y Scouts de Chile</h2>
-                  <p className="text-sm font-semibold text-white/80">
+                  <h2 className="mt-1 text-xl font-black sm:text-2xl">Mi trayectoria en Guías y Scouts de Chile</h2>
+                  <p className="text-xs font-semibold text-white/80 sm:text-sm">
                     Miembro desde 2022 (5 años de pertenencia) · Grupo Arrayán
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowNewPassport((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#FEB135] px-4 py-2.5 text-xs font-black text-[#001558]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#FEB135] px-4 py-2.5 text-xs font-black text-[#001558]"
                 >
                   <Plus className="h-4 w-4" /> Registrar aventura / servicio
                 </button>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-4">
                 {[
                   { label: 'Noches acampadas', value: `${totalNights}`, icon: Tent },
                   { label: 'Kilómetros recorridos', value: `${totalKm.toFixed(1)} km`, icon: Footprints },
                   { label: 'Horas de servicio', value: `${totalServiceHours} h`, icon: Sparkles },
                   { label: 'Campamentos y eventos', value: `${totalCamps}`, icon: Mountain },
                 ].map(({ label, value, icon: Icon }) => (
-                  <div key={label} className="rounded-2xl bg-white/10 p-4">
+                  <div key={label} className="rounded-2xl bg-white/10 p-3.5 sm:p-4">
                     <Icon className="h-5 w-5 text-[#FEB135]" />
-                    <p className="mt-2 text-2xl font-black">{value}</p>
+                    <p className="mt-2 text-xl font-black sm:text-2xl">{value}</p>
                     <p className="text-xs font-semibold text-white/75">{label}</p>
                   </div>
                 ))}
@@ -413,7 +413,7 @@ export function CaminoView() {
             </div>
 
             {showNewPassport ? (
-              <form onSubmit={handleAddPassport} className="agsch-card space-y-3 p-5">
+              <form onSubmit={handleAddPassport} className="agsch-card space-y-3 p-4 sm:p-5">
                 <h3 className="text-base font-black text-[#001558]">Agregar hito al Pasaporte</h3>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <select
@@ -476,12 +476,12 @@ export function CaminoView() {
             ) : null}
 
             {/* Timeline */}
-            <article className="agsch-card p-6">
+            <article className="agsch-card p-4 sm:p-6">
               <h3 className="mb-4 text-lg font-black text-[#001558]">Sellos e hitos de mi historia</h3>
-              <div className="space-y-4 border-l-2 border-[#DCE5F7] pl-5">
+              <div className="space-y-4 border-l-2 border-[#DCE5F7] pl-4 sm:pl-5">
                 {passport.map((entry) => (
-                  <div key={entry.id} className="relative rounded-2xl border border-[#E2E7F1] bg-[#F8FAFF] p-4">
-                    <span className="absolute -left-[29px] top-5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#FEB135]" />
+                  <div key={entry.id} className="relative rounded-2xl border border-[#E2E7F1] bg-[#F8FAFF] p-3.5 sm:p-4">
+                    <span className="absolute -left-[25px] top-5 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#FEB135] sm:-left-[29px]" />
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
                       <span className="rounded-lg bg-[#EAF0FF] px-2.5 py-0.5 uppercase text-[#001558]">
                         {entry.entry_type.replace('_', ' ')}
@@ -493,9 +493,9 @@ export function CaminoView() {
                       <p className="mt-1 text-xs font-semibold leading-relaxed text-[#536382]">{entry.notes}</p>
                     ) : null}
                     <div className="mt-2.5 flex flex-wrap gap-2 text-[11px] font-extrabold text-[#001558]">
-                      {entry.nights_camped > 0 ? <span className="rounded-lg bg-white px-2.5 py-1 border border-[#E2E7F1]">{entry.nights_camped} noches</span> : null}
-                      {entry.kilometers_hiked > 0 ? <span className="rounded-lg bg-white px-2.5 py-1 border border-[#E2E7F1]">{entry.kilometers_hiked} km</span> : null}
-                      {entry.service_hours > 0 ? <span className="rounded-lg bg-white px-2.5 py-1 border border-[#E2E7F1]">{entry.service_hours} h servicio</span> : null}
+                      {entry.nights_camped > 0 ? <span className="rounded-lg border border-[#E2E7F1] bg-white px-2.5 py-1">{entry.nights_camped} noches</span> : null}
+                      {entry.kilometers_hiked > 0 ? <span className="rounded-lg border border-[#E2E7F1] bg-white px-2.5 py-1">{entry.kilometers_hiked} km</span> : null}
+                      {entry.service_hours > 0 ? <span className="rounded-lg border border-[#E2E7F1] bg-white px-2.5 py-1">{entry.service_hours} h servicio</span> : null}
                     </div>
                   </div>
                 ))}
@@ -510,20 +510,20 @@ export function CaminoView() {
   // ==================== 2. FAMILIA ====================
   if (role === 'familia') {
     return (
-      <div className="mx-auto max-w-[940px] space-y-6">
+      <div className="mx-auto w-full min-w-0 max-w-[940px] space-y-5 sm:space-y-6">
         <div>
-          <h1 className="text-[28px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
+          <h1 className="text-[24px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
             Permisos, salud y cuotas · Familia de Antonia
           </h1>
-          <p className="text-sm font-semibold text-[#536382]">
+          <p className="text-xs font-semibold text-[#536382] sm:text-sm">
             Autorizaciones digitales, antecedentes médicos actualizados, seguros y estado de aportes
           </p>
         </div>
 
         {/* Authorizations */}
-        <article className="agsch-card p-6">
-          <h2 className="mb-2 flex items-center gap-2 text-xl font-black text-[#001558]">
-            <ShieldCheck className="h-5 w-5" /> Autorizaciones digitales de salidas
+        <article className="agsch-card p-4 sm:p-6">
+          <h2 className="mb-2 flex items-center gap-2 text-lg font-black text-[#001558] sm:text-xl">
+            <ShieldCheck className="h-5 w-5 shrink-0" /> Autorizaciones digitales de salidas
           </h2>
           <div>
             {activities.map((ev) => {
@@ -554,18 +554,18 @@ export function CaminoView() {
                       <strong className="text-[#001558]">{AUTH_LABELS[st]}</strong>
                     </p>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-[#536382]" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#536382]" />
                 </button>
               )
             })}
           </div>
         </article>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
           {/* Medical Form */}
-          <article className="agsch-card p-6">
-            <h2 className="flex items-center gap-2 text-xl font-black text-[#001558]">
-              <HeartPulse className="h-5 w-5 text-red-600" /> Antecedentes médicos de Antonia
+          <article className="agsch-card min-w-0 p-4 sm:p-6">
+            <h2 className="flex items-center gap-2 text-lg font-black text-[#001558] sm:text-xl">
+              <HeartPulse className="h-5 w-5 shrink-0 text-red-600" /> Antecedentes médicos de Antonia
             </h2>
             <p className="mt-1 text-xs font-semibold text-[#536382]">
               Grupo sanguíneo: <strong>{medical.blood_type}</strong> · {medical.health_insurance}
@@ -630,7 +630,7 @@ export function CaminoView() {
             {/* Access Audit Trail visible to parents */}
             <div className="mt-5 rounded-2xl bg-[#F4F6FB] p-4">
               <p className="flex items-center gap-1.5 text-xs font-black text-[#001558]">
-                <History className="h-4 w-4" /> Trazabilidad de accesos ({medicalLogs.length})
+                <History className="h-4 w-4 shrink-0" /> Trazabilidad de accesos ({medicalLogs.length})
               </p>
               <div className="mt-2 space-y-2">
                 {medicalLogs.slice(0, 3).map((l) => (
@@ -643,32 +643,32 @@ export function CaminoView() {
           </article>
 
           {/* Dues & Insurance */}
-          <div className="space-y-6">
-            <article className="agsch-card p-6">
-              <h2 className="mb-3 flex items-center gap-2 text-xl font-black text-[#001558]">
-                <CreditCard className="h-5 w-5" /> Estado de cuotas y aportes
+          <div className="min-w-0 space-y-5 sm:space-y-6">
+            <article className="agsch-card p-4 sm:p-6">
+              <h2 className="mb-3 flex items-center gap-2 text-lg font-black text-[#001558] sm:text-xl">
+                <CreditCard className="h-5 w-5 shrink-0" /> Estado de cuotas y aportes
               </h2>
               <div className="space-y-3">
                 {dues.map((due) => (
                   <div
                     key={due.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E7F1] p-4"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E7F1] p-3.5 sm:p-4"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm font-black text-[#001558]">{due.concept}</p>
                       <p className="text-xs font-semibold text-[#536382]">
                         {due.period_label} · Vence {due.due_date} · <strong>{formatCLP(due.amount_clp)}</strong>
                       </p>
                     </div>
                     {due.status === 'pagada' ? (
-                      <span className="inline-flex items-center gap-1 rounded-xl bg-[#D9F5EB] px-3 py-1.5 text-xs font-black text-[#126356]">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#D9F5EB] px-3 py-1.5 text-xs font-black text-[#126356]">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Al día
                       </span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => markDuePaid(due.id)}
-                        className="rounded-xl bg-[#FEB135] px-3.5 py-2 text-xs font-black text-[#001558] transition hover:brightness-95"
+                        className="shrink-0 rounded-xl bg-[#FEB135] px-3.5 py-2 text-xs font-black text-[#001558] transition hover:brightness-95"
                       >
                         Registrar pago
                       </button>
@@ -678,7 +678,7 @@ export function CaminoView() {
               </div>
             </article>
 
-            <article className="agsch-card p-6">
+            <article className="agsch-card p-4 sm:p-6">
               <h3 className="text-base font-black text-[#001558]">Seguros y procedimientos AGSCh</h3>
               <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#536382]">
                 Con el Registro Institucional 2027 vigente, tu hija/o cuenta con cobertura del Seguro de Accidentes Personales en actividades oficiales y campamentos autorizados. En caso de emergencia en terreno, el protocolo institucional activa derivación prioritaria y notificación inmediata al apoderado.
@@ -693,20 +693,20 @@ export function CaminoView() {
   // ==================== 3. DIRIGENTE ====================
   if (role === 'dirigente') {
     return (
-      <div className="mx-auto max-w-[940px] space-y-6">
+      <div className="mx-auto w-full min-w-0 max-w-[940px] space-y-5 sm:space-y-6">
         <div>
-          <h1 className="text-[28px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
+          <h1 className="text-[24px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
             Gestión de unidad y formación · Diego Rojas
           </h1>
-          <p className="text-sm font-semibold text-[#536382]">
+          <p className="text-xs font-semibold text-[#536382] sm:text-sm">
             Asistencia en terreno, progresión individual, fichas de emergencia con auditoría y certificados adultos
           </p>
         </div>
 
         {/* Attendance by Activity */}
-        <article className="agsch-card p-6">
-          <h2 className="mb-2 flex items-center gap-2 text-xl font-black text-[#001558]">
-            <ClipboardCheck className="h-5 w-5" /> Control de asistencia y autorizaciones
+        <article className="agsch-card p-4 sm:p-6">
+          <h2 className="mb-2 flex items-center gap-2 text-lg font-black text-[#001558] sm:text-xl">
+            <ClipboardCheck className="h-5 w-5 shrink-0" /> Control de asistencia y autorizaciones
           </h2>
           <div>
             {activities.map((ev) => {
@@ -732,21 +732,21 @@ export function CaminoView() {
                       {SCOPE_LABELS[ev.scope]} · {formatChileDate(ev.starts_at).full} · Toca para pasar lista
                     </p>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-[#536382]" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#536382]" />
                 </button>
               )
             })}
           </div>
         </article>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
           {/* Restricted Medical Access with Mandatory Audit Logging */}
-          <article className="agsch-card p-6">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-lg font-black text-[#001558]">
-                <ShieldAlert className="h-5 w-5 text-amber-600" /> Fichas de emergencia (acceso restringido)
+          <article className="agsch-card min-w-0 p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-base font-black text-[#001558] sm:text-lg">
+                <ShieldAlert className="h-5 w-5 shrink-0 text-amber-600" /> Fichas de emergencia (acceso restringido)
               </h2>
-              <Lock className="h-4 w-4 text-[#536382]" />
+              <Lock className="h-4 w-4 shrink-0 text-[#536382]" />
             </div>
             <p className="mt-1 text-xs font-semibold text-[#536382]">
               Cada consulta queda registrada con fecha, dirigente y motivo para protección de datos sensibles.
@@ -771,12 +771,12 @@ export function CaminoView() {
                   }}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#001558] px-4 py-3 text-xs font-black text-white"
                 >
-                  <Eye className="h-4 w-4" /> Desbloquear ficha de Antonia (con trazabilidad)
+                  <Eye className="h-4 w-4 shrink-0" /> Desbloquear ficha de Antonia (con trazabilidad)
                 </button>
               </div>
             ) : (
               <div className="mt-4 space-y-2 rounded-2xl border border-[#C7EFE1] bg-[#EDFBF5] p-4 text-xs text-[#126356]">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <strong className="text-sm text-[#001558]">{medical.memberName} · {medical.blood_type}</strong>
                   <button
                     type="button"
@@ -802,9 +802,9 @@ export function CaminoView() {
           </article>
 
           {/* Adult Training & Certificates */}
-          <article className="agsch-card p-6">
-            <h2 className="flex items-center gap-2 text-lg font-black text-[#001558]">
-              <GraduationCap className="h-5 w-5" /> Formación adulta y certificados
+          <article className="agsch-card min-w-0 p-4 sm:p-6">
+            <h2 className="flex items-center gap-2 text-base font-black text-[#001558] sm:text-lg">
+              <GraduationCap className="h-5 w-5 shrink-0" /> Formación adulta y certificados
             </h2>
             <p className="mt-1 text-xs font-semibold text-[#536382]">
               Historial de cursos oficiales AGSCh y certificaciones verificables.
@@ -812,7 +812,7 @@ export function CaminoView() {
             <div className="mt-4 space-y-3">
               {training.map((t) => (
                 <div key={t.id} className="rounded-2xl border border-[#E2E7F1] p-3.5">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-black text-[#001558]">{t.course_name}</span>
                     <span
                       className={`shrink-0 rounded-lg px-2 py-0.5 text-[11px] font-black ${
@@ -840,41 +840,41 @@ export function CaminoView() {
   // ==================== 4. RESPONSABLE (GRUPO / DISTRITO / ZONA) ====================
   const groupOrg = organizations.find((o) => o.level === 'grupo') ?? organizations[organizations.length - 1]
   return (
-    <div className="mx-auto max-w-[960px] space-y-6">
+    <div className="mx-auto w-full min-w-0 max-w-[960px] space-y-5 sm:space-y-6">
       <div>
-        <h1 className="text-[28px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
+        <h1 className="text-[24px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
           Indicadores institucionales · Responsable
         </h1>
-        <p className="text-sm font-semibold text-[#536382]">
+        <p className="text-xs font-semibold text-[#536382] sm:text-sm">
           Membresía, registro institucional, equipos adultos, formación y participación territorial
         </p>
       </div>
 
       {/* KPI Row */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
           { label: 'Membresía Grupo Arrayán', val: `${groupOrg?.active_members_count ?? 124}`, sub: '+8% vs 2026' },
           { label: 'Adultos con Safe from Harm', val: `${groupOrg?.adults_certified_pct ?? 94.4}%`, sub: '17 de 18 acreditados' },
           { label: 'Asistencia promedio mensual', val: '87%', sub: '6 unidades activas' },
           { label: 'Registro institucional 2027', val: '96%', sub: '119 registros vigentes' },
         ].map((kpi) => (
-          <div key={kpi.label} className="agsch-card p-5">
+          <div key={kpi.label} className="agsch-card min-w-0 p-4 sm:p-5">
             <p className="text-xs font-extrabold text-[#536382]">{kpi.label}</p>
-            <p className="mt-2 text-3xl font-black text-[#001558]">{kpi.val}</p>
+            <p className="mt-2 text-2xl font-black text-[#001558] sm:text-3xl">{kpi.val}</p>
             <p className="mt-1 text-xs font-bold text-[#126356]">{kpi.sub}</p>
           </div>
         ))}
       </div>
 
       {/* Organizational Hierarchy from Supabase Postgres */}
-      <article className="agsch-card p-6">
-        <h2 className="mb-3 flex items-center gap-2 text-xl font-black text-[#001558]">
-          <Building2 className="h-5 w-5" /> Estructura territorial conectada (PostgreSQL)
+      <article className="agsch-card p-4 sm:p-6">
+        <h2 className="mb-3 flex items-center gap-2 text-lg font-black text-[#001558] sm:text-xl">
+          <Building2 className="h-5 w-5 shrink-0" /> Estructura territorial conectada (PostgreSQL)
         </h2>
         <div className="grid gap-3 md:grid-cols-2">
           {organizations.map((org) => (
-            <div key={org.id} className="rounded-2xl border border-[#E2E7F1] bg-[#F8FAFF] p-4">
-              <div className="flex items-center justify-between gap-2">
+            <div key={org.id} className="min-w-0 rounded-2xl border border-[#E2E7F1] bg-[#F8FAFF] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-lg bg-[#EAF0FF] px-2.5 py-0.5 text-[11px] font-black uppercase text-[#001558]">
                   {org.level}
                 </span>
@@ -883,7 +883,7 @@ export function CaminoView() {
                 </span>
               </div>
               <h3 className="mt-2 text-base font-black text-[#001558]">{org.name}</h3>
-              <div className="mt-3 flex items-center justify-between text-xs font-bold">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                 <span className="text-[#536382]">
                   Miembros activos: <strong className="text-[#001558]">{org.active_members_count.toLocaleString('es-CL')}</strong>
                 </span>
@@ -903,9 +903,9 @@ export function CaminoView() {
       </article>
 
       {/* Safeguarding Audit & Adult Team Compliance */}
-      <article className="agsch-card p-6">
+      <article className="agsch-card p-4 sm:p-6">
         <h2 className="mb-2 flex items-center gap-2 text-lg font-black text-[#001558]">
-          <BarChart3 className="h-5 w-5" /> Trazabilidad y cumplimiento de protección
+          <BarChart3 className="h-5 w-5 shrink-0" /> Trazabilidad y cumplimiento de protección
         </h2>
         <p className="text-xs font-semibold text-[#536382]">
           Auditoría en tiempo real de accesos a fichas médicas y vigencia del equipo adulto del Grupo Arrayán.

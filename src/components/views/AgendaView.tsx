@@ -79,13 +79,13 @@ export function AgendaView() {
   }
 
   return (
-    <div className="mx-auto max-w-[900px] space-y-6">
+    <div className="mx-auto w-full min-w-0 max-w-[900px] space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-[28px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
+        <div className="min-w-0">
+          <h1 className="text-[24px] font-black tracking-[-0.03em] text-[#001558] sm:text-[32px]">
             Agenda institucional
           </h1>
-          <p className="text-sm font-semibold text-[#536382]">
+          <p className="text-xs font-semibold text-[#536382] sm:text-sm">
             Actividades de unidad, grupo, distrito, zona y eventos nacionales
           </p>
         </div>
@@ -94,7 +94,7 @@ export function AgendaView() {
           <button
             type="button"
             onClick={() => setShowCreator((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FEB135] px-4 py-3 text-sm font-black text-[#001558] transition hover:brightness-95"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FEB135] px-4 py-2.5 text-xs font-black text-[#001558] transition hover:brightness-95 sm:py-3 sm:text-sm"
           >
             <Plus className="h-4 w-4" />
             <span>{showCreator ? 'Cerrar formulario' : 'Planificar actividad'}</span>
@@ -104,7 +104,7 @@ export function AgendaView() {
 
       {/* Leader Activity Planner */}
       {showCreator && (role === 'dirigente' || role === 'responsable') ? (
-        <form onSubmit={handleCreate} className="agsch-card space-y-4 p-6">
+        <form onSubmit={handleCreate} className="agsch-card space-y-4 p-4 sm:p-6">
           <h2 className="text-lg font-black text-[#001558]">Nueva actividad en agenda</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
@@ -143,7 +143,7 @@ export function AgendaView() {
                 className="w-full rounded-xl border border-[#CBD5E8] px-3.5 py-2.5 text-sm text-[#001558] focus:border-[#001558] focus:outline-none"
               />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div>
                 <label className="mb-1 block text-xs font-extrabold text-[#001558]">Fecha y hora</label>
                 <input
@@ -197,7 +197,7 @@ export function AgendaView() {
       ) : null}
 
       {/* Scope Filter Chips */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2">
         {SCOPES.map((sc) => {
           const active = scopeFilter === sc
           return (
@@ -205,7 +205,7 @@ export function AgendaView() {
               key={sc}
               type="button"
               onClick={() => setScopeFilter(sc)}
-              className={`rounded-xl px-4 py-2 text-sm font-extrabold transition ${
+              className={`rounded-xl px-3 py-1.5 text-xs font-extrabold transition sm:px-4 sm:py-2 sm:text-sm ${
                 active
                   ? 'bg-[#001558] text-white'
                   : 'border border-[#E2E7F1] bg-white text-[#001558] hover:bg-[#EAF0FF]'
@@ -218,8 +218,8 @@ export function AgendaView() {
       </div>
 
       {/* Activity List */}
-      <article className="agsch-card p-6">
-        <div className="mb-3 flex items-center justify-between">
+      <article className="agsch-card p-4 sm:p-6">
+        <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <h2 className="text-lg font-black text-[#001558]">
             Temporada 2027 ({filtered.length})
           </h2>
